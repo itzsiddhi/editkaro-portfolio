@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EditKaro.in - #1 Video Editing Agency</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Hidden YouTube Audio Player -->
+    <div id="youtube-audio" style="display: none;">
+    <iframe id="youtube-player" width="0" height="0" 
+        src="https://www.youtube.com/embed/JGwWNGJdvx8?enablejsapi=1&autoplay=0&loop=1&playlist=JGwWNGJdvx8&controls=0&showinfo=0&rel=0&modestbranding=1" 
+        frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+    </iframe>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="logo-animation">
+                <div class="logo-text">EditKaro.in</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo">
+                    <span class="logo-icon">
+                        <i class="fas fa-video"></i>
+                    </span>
+                    <span class="logo-text">
+                        EditKaro<span class="accent">.in</span>
+                    </span>
+                </div>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#portfolio" class="nav-link">Portfolio</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-cta">
+                <button class="btn-outline" onclick="scrollToContact()">Get Quote</button>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - KEEP BIG BUCK BUNNY -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <span><i class="fas fa-star"></i> #1 Video Editing Agency</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Elevate Your Brand with 
+                        <span class="gradient-text">Professional Video Editing</span>
+                    </h1>
+                    <p class="hero-description">
+                        Transform your ideas into compelling visual stories. We specialize in creating 
+                        high-quality video content that drives engagement and delivers exceptional results 
+                        for businesses worldwide.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Happy Clients</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">1200+</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="scrollToPortfolio()">
+                            <span><i class="fas fa-play"></i> View Our Work</span>
+                        </button>
+                        <button class="btn-secondary" onclick="scrollToContact()">
+                            <span><i class="fas fa-message"></i> Start Project</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="video-showcase">
+                        <div class="video-container">
+                            <!-- WORKING Hero Video -->
+                            <div class="main-video video-wrapper">
+                                <video preload="metadata" poster="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&h=400&fit=crop" controls>
+                                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                </video>
+                                <div class="play-overlay">
+                                    <div class="play-button-large">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                                <div class="video-overlay">
+                                    <div class="video-info">
+                                        <h3>Professional Showreel</h3>
+                                        <p>Click to play our latest work</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+<!-- Modal for YouTube Video -->
+<div id="video-modal" class="video-modal" style="display:none;">
+    <div class="video-modal-content">
+        <span class="video-modal-close" onclick="closeVideoModal()">&times;</span>
+        <div class="video-modal-iframe-wrapper">
+            <iframe id="modal-youtube-iframe" width="560" height="315" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">About Us</div>
+                <h2 class="section-title">Crafting Visual Excellence Since 2020</h2>
+                <p class="section-subtitle">
+                    We are a team of creative professionals dedicated to transforming your vision 
+                    into compelling video content that resonates with your audience.
+                </p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <div class="text-content">
+                            <h3>Our Story</h3>
+                            <p>Founded with a passion for visual storytelling, EditKaro has evolved into India's leading video editing agency. We combine technical expertise with creative vision to deliver content that not only looks exceptional but also drives meaningful engagement.</p>
+                            
+                            <div class="features-list">
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-award"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Award-Winning Quality</h4>
+                                        <p>Recognized for excellence in video production and editing</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Quick Turnaround</h4>
+                                        <p>Fast delivery without compromising on quality</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Expert Team</h4>
+                                        <p>Skilled professionals with years of industry experience</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-visual">
+                        <div class="experience-card">
+                            <div class="card-content">
+                                <div class="experience-number">5+</div>
+                                <div class="experience-text">Years of Excellence</div>
+                            </div>
+                        </div>
+                        <div class="skills-chart">
+                            <div class="skill-item">
+                                <span class="skill-name">Video Editing</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="95%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Color Grading</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="90%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Motion Graphics</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="88%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Social Media Strategy</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="92%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section - IMAGES WITH YOUTUBE AUDIO -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Our Work</div>
+                <h2 class="section-title">Creative Portfolio</h2>
+                <p class="section-subtitle">
+                    Click on any project to listen to our demo track
+                </p>
+            </div>
+            
+            <div class="filter-container">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="short-form">Short-form</button>
+                    <button class="filter-btn" data-filter="long-form">Long-form</button>
+                    <button class="filter-btn" data-filter="gaming">Gaming</button>
+                    <button class="filter-btn" data-filter="football">Football</button>
+                    <button class="filter-btn" data-filter="ecommerce">eCommerce</button>
+                    <button class="filter-btn" data-filter="documentary">Documentary</button>
+                    <button class="filter-btn" data-filter="color-grading">Color Grading</button>
+                    <button class="filter-btn" data-filter="anime">Anime</button>
+                    <button class="filter-btn" data-filter="ads">Advertisements</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid - SERVICE IMAGES WITH YOUTUBE AUDIO -->
+            <div class="portfolio-grid">
+                <!-- Short-form Content -->
+                <div class="portfolio-item featured" data-category="short-form">
+                    <div class="portfolio-card">
+                        <div class="card-image">
+                            <div class="main-video video-wrapper">
+                                <video preload="metadata" poster="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=400&fit=crop" controls>
+                                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                </video>
+                                <div class="play-overlay">
+                                    <div class="play-button-large">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                                <div class="video-overlay">
+                                    <div class="video-info">
+                                        <h3>Instagram Reel Campaign</h3>
+                                        <p>Click to play our latest work</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-overlay">
+                                <div class="overlay-content">
+                                    <div class="project-meta">
+                                        <span class="category">Short-form</span>
+                                        <span class="duration">0:30</span>
+                                    </div>
+                                    <div class="project-info">
+                                        <h3>Instagram Reel Campaign</h3>
+                                        <p>Dynamic social media content with trending effects</p>
+                                    </div>
+                                    <div class="project-stats">
+                                        <span><i class="fas fa-eye"></i> 2.5M</span>
+                                        <span><i class="fas fa-heart"></i> 150K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Long-form Content -->
+                <div class="portfolio-item" data-category="long-form">
+                    <div class="portfolio-card">
+                        <div class="card-image">
+                            <div class="main-video video-wrapper">
+                                <video preload="metadata" poster="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=600&h=400&fit=crop" controls>
+                                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                </video>
+                                <div class="play-overlay">
+                                    <div class="play-button-large">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                                <div class="video-overlay">
+                                    <div class="video-info">
+                                        <h3>Corporate Documentary</h3>
+                                        <p>Click to play our latest work</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-overlay">
+                                <div class="overlay-content">
+                                    <div class="project-meta">
+                                        <span class="category">Long-form</span>
+                                        <span class="duration">15:42</span>
+                                    </div>
+                                    <div class="project-info">
+                                        <h3>Corporate Documentary</h3>
+                                        <p>Professional storytelling with cinematic quality</p>
+                                    </div>
+                                    <div class="project-stats">
+                                        <span><i class="fas fa-eye"></i> 800K</span>
+                                        <span><i class="fas fa-heart"></i> 45K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gaming Content -->
+                <div class="portfolio-item" data-category="gaming">
+                    <div class="portfolio-card">
+                        <div class="card-image">
+                            <div class="main-video video-wrapper">
+                                <video preload="metadata" poster="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&h=400&fit=crop" controls>
+                                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                </video>
+                                <div class="play-overlay">
+                                    <div class="play-button-large">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                                <div class="video-overlay">
+                                    <div class="video-info">
+                                        <h3>Gaming Highlight Reel</h3>
+                                        <p>Click to play our latest work</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-overlay">
+                                <div class="overlay-content">
+                                    <div class="project-meta">
+                                        <span class="category">Gaming</span>
+                                        <span class="duration">3:15</span>
+                                    </div>
+                                    <div class="project-info">
+                                        <h3>Gaming Highlight Reel</h3>
+                                        <p>Epic gaming moments with dynamic editing</p>
+                                    </div>
+                                    <div class="project-stats">
+                                        <span><i class="fas fa-eye"></i> 1.2M</span>
+                                        <span><i class="fas fa-heart"></i> 89K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sports/Football Content -->
+                <div class="portfolio-item" data-category="football">
+                    <div class="portfolio-card">
+                        <div class="card-image">
+                            <div class="main-video video-wrapper">
+                                <video preload="metadata" poster="https://images.pexels.com/photos/399187/pexels-photo-399187.jpeg?auto=compress&w=600&h=400&fit=crop" controls>
+                                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                </video>
+                                <div class="play-overlay">
+                                    <div class="play-button-large">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                                <div class="video-overlay">
+                                    <div class="video-info">
+                                        <h3>Football Skills Montage</h3>
+                                        <p>Click to play our latest work</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-overlay">
+                                <div class="overlay-content">
+                                    <div class="project-meta">
+                                        <span class="category">Sports</span>
+                                        <span class="duration">2:45</span>
+                                    </div>
+                                    <div class="project-info">
+                                        <h3>Football Skills Montage</h3>
+                                        <p>High-energy sports content with slow-motion highlights</p>
+                                    </div>
+                                    <div class="project-stats">
+                                        <span><i class="fas fa-eye"></i> 950K</span>
+                                        <span><i class="fas fa-heart"></i> 67K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- eCommerce Content -->
+                <div class="portfolio-item" data-category="ecommerce">
+                    <div class="portfolio-card">
+                        <div class="card-image">
+                            <div class="main-video video-wrapper">
+                                <video preload="metadata" poster="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop" controls>
+                                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                </video>
+                                <div class="play-overlay">
+                                    <div class="play-button-large">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                                <div class="video-overlay">
+                                    <div class="video-info">
+                                        <h3>Product Showcase</h3>
+                                        <p>Click to play our latest work</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-overlay">
+                                <div class="overlay-content">
+                                    <div class="project-meta">
+                                        <span class="category">eCommerce</span>
+                                        <span class="duration">1:30</span>
+                                    </div>
+                                    <div class="project-info">
+                                        <h3>Product Showcase</h3>
+                                        <p>Compelling product videos for online sales</p>
+                                    </div>
+                                    <div class="project-stats">
+                                        <span><i class="fas fa-eye"></i> 650K</span>
+                                        <span><i class="fas fa-heart"></i> 34K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documentary Content -->
+                <div class="portfolio-item" data-category="documentary">
+                    <div class="portfolio-card">
+                        <div class="card-image">
+                            <div class="main-video video-wrapper">
+                                <video preload="metadata" poster="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=600&h=400&fit=crop" controls>
+                                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                </video>
+                                <div class="play-overlay">
+                                    <div class="play-button-large">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                                <div class="video-overlay">
+                                    <div class="video-info">
+                                        <h3>Brand Documentary</h3>
+                                        <p>Click to play our latest work</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-overlay">
+                                <div class="overlay-content">
+                                    <div class="project-meta">
+                                        <span class="category">Documentary</span>
+                                        <span class="duration">8:20</span>
+                                    </div>
+                                    <div class="project-info">
+                                        <h3>Brand Documentary</h3>
+                                        <p>Authentic storytelling with emotional depth</p>
+                                    </div>
+                                    <div class="project-stats">
+                                        <span><i class="fas fa-eye"></i> 420K</span>
+                                        <span><i class="fas fa-heart"></i> 28K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Color Grading Content -->
+                <div class="portfolio-item" data-category="color-grading">
+                    <div class="portfolio-card">
+                        <div class="card-image">
+                            <div class="main-video video-wrapper">
+                                <video preload="metadata" poster="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600&h=400&fit=crop" controls>
+                                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                </video>
+                                <div class="play-overlay">
+                                    <div class="play-button-large">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                                <div class="video-overlay">
+                                    <div class="video-info">
+                                        <h3>Cinematic Color Grading</h3>
+                                        <p>Click to play our latest work</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-overlay">
+                                <div class="overlay-content">
+                                    <div class="project-meta">
+                                        <span class="category">Color Grading</span>
+                                        <span class="duration">4:10</span>
+                                    </div>
+                                    <div class="project-info">
+                                        <h3>Cinematic Color Grading</h3>
+                                        <p>Professional color correction and enhancement</p>
+                                    </div>
+                                    <div class="project-stats">
+                                        <span><i class="fas fa-eye"></i> 320K</span>
+                                        <span><i class="fas fa-heart"></i> 18K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anime Content -->
+                <div class="portfolio-item" data-category="anime">
+                    <div class="portfolio-card">
+                        <div class="card-image">
+                            <div class="main-video video-wrapper">
+                                <video preload="metadata" poster="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&h=400&fit=crop" controls>
+                                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                </video>
+                                <div class="play-overlay">
+                                    <div class="play-button-large">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                                <div class="video-overlay">
+                                    <div class="video-info">
+                                        <h3>Anime Music Video</h3>
+                                        <p>Click to play our latest work</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-overlay">
+                                <div class="overlay-content">
+                                    <div class="project-meta">
+                                        <span class="category">Anime</span>
+                                        <span class="duration">3:45</span>
+                                    </div>
+                                    <div class="project-info">
+                                        <h3>Anime Music Video</h3>
+                                        <p>Dynamic anime editing with perfect synchronization</p>
+                                    </div>
+                                    <div class="project-stats">
+                                        <span><i class="fas fa-eye"></i> 580K</span>
+                                        <span><i class="fas fa-heart"></i> 42K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advertisement Content -->
+                <div class="portfolio-item" data-category="ads">
+                    <div class="portfolio-card">
+                        <div class="card-image">
+                            <div class="main-video video-wrapper">
+                                <video preload="metadata" poster="https://images.pexels.com/photos/1482066/pexels-photo-1482066.jpeg?auto=compress&w=600&h=400&fit=crop" controls>
+                                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                </video>
+                                <div class="play-overlay">
+                                    <div class="play-button-large">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                                <div class="video-overlay">
+                                    <div class="video-info">
+                                        <h3>Brand Commercial</h3>
+                                        <p>Click to play our latest work</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-overlay">
+                                <div class="overlay-content">
+                                    <div class="project-meta">
+                                        <span class="category">Advertisement</span>
+                                        <span class="duration">1:00</span>
+                                    </div>
+                                    <div class="project-info">
+                                        <h3>Brand Commercial</h3>
+                                        <p>High-impact advertising content for maximum reach</p>
+                                    </div>
+                                    <div class="project-stats">
+                                        <span><i class="fas fa-eye"></i> 780K</span>
+                                        <span><i class="fas fa-heart"></i> 56K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Services</div>
+                <h2 class="section-title">What We Offer</h2>
+                <p class="section-subtitle">
+                    Comprehensive video editing and marketing solutions tailored to your needs
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card premium">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <div class="service-badge">Most Popular</div>
+                    </div>
+                    <h3>Professional Video Editing</h3>
+                    <p>Complete video editing services including cuts, transitions, effects, and motion graphics</p>
+                    <div class="service-features">
+                        <div class="feature">✓ 4K Resolution Support</div>
+                        <div class="feature">✓ Color Correction</div>
+                        <div class="feature">✓ Audio Enhancement</div>
+                        <div class="feature">✓ Motion Graphics</div>
+                    </div>
+                    <div class="service-price">Starting at <span class="price-highlight">₹5,000</span></div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                    </div>
+                    <h3>Color Grading</h3>
+                    <p>Professional color correction and grading for cinematic visual appeal</p>
+                    <div class="service-features">
+                        <div class="feature">✓ Cinematic Look</div>
+                        <div class="feature">✓ Brand Color Matching</div>
+                        <div class="feature">✓ HDR Support</div>
+                        <div class="feature">✓ Custom LUTs</div>
+                    </div>
+                    <div class="service-price">Starting at <span class="price-highlight">₹3,000</span></div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                    </div>
+                    <h3>Social Media Content</h3>
+                    <p>Optimized content creation for all social media platforms</p>
+                    <div class="service-features">
+                        <div class="feature">✓ Platform Optimization</div>
+                        <div class="feature">✓ Trending Formats</div>
+                        <div class="feature">✓ Engagement Focus</div>
+                        <div class="feature">✓ Brand Consistency</div>
+                    </div>
+                    <div class="service-price">Starting at <span class="price-highlight">₹2,500</span></div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                    </div>
+                    <h3>Advertisement Videos</h3>
+                    <p>High-impact advertising content designed to drive conversions</p>
+                    <div class="service-features">
+                        <div class="feature">✓ Conversion Focused</div>
+                        <div class="feature">✓ Multi-format</div>
+                        <div class="feature">✓ A/B Testing Ready</div>
+                        <div class="feature">✓ Performance Analytics</div>
+                    </div>
+                    <div class="service-price">Starting at <span class="price-highlight">₹8,000</span></div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                    </div>
+                    <h3>Motion Graphics</h3>
+                    <p>Eye-catching animations and graphics to enhance your videos</p>
+                    <div class="service-features">
+                        <div class="feature">✓ Custom Animations</div>
+                        <div class="feature">✓ Logo Animation</div>
+                        <div class="feature">✓ Infographic Videos</div>
+                        <div class="feature">✓ 3D Elements</div>
+                    </div>
+                    <div class="service-price">Starting at <span class="price-highlight">₹6,000</span></div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <h3>Content Strategy</h3>
+                    <p>Strategic planning and consultation for maximum impact</p>
+                    <div class="service-features">
+                        <div class="feature">✓ Audience Analysis</div>
+                        <div class="feature">✓ Content Planning</div>
+                        <div class="feature">✓ Performance Tracking</div>
+                        <div class="feature">✓ Growth Strategy</div>
+                    </div>
+                    <div class="service-price">Starting at <span class="price-highlight">₹4,000</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Get In Touch</div>
+                <h2 class="section-title">Ready to Start Your Project?</h2>
+                <p class="section-subtitle">
+                    Let's discuss how we can bring your vision to life with professional video editing
+                </p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email Us</h4>
+                        <p>hello@editkaro.in</p>
+                        <a href="mailto:hello@editkaro.in" class="contact-link">Send Email</a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4>Call Us</h4>
+                        <p>+91 98765 43210</p>
+                        <a href="tel:+919876543210" class="contact-link">Call Now</a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Visit Us</h4>
+                        <p>Mumbai, Maharashtra, India</p>
+                        <a href="#" class="contact-link">View Location</a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form class="form">
+                        <div class="form-header">
+                            <h3>Start Your Project</h3>
+                            <p>Fill out the form and we'll get back to you within 24 hours</p>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="project">Project Type</label>
+                            <select id="project" name="project" required>
+                                <option value="">Select project type</option>
+                                <option value="video-editing">Video Editing</option>
+                                <option value="color-grading">Color Grading</option>
+                                <option value="social-media">Social Media Content</option>
+                                <option value="advertisement">Advertisement</option>
+                                <option value="motion-graphics">Motion Graphics</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="budget">Budget Range</label>
+                            <select id="budget" name="budget" required>
+                                <option value="">Select budget range</option>
+                                <option value="under-10k">Under ₹10,000</option>
+                                <option value="10k-25k">₹10,000 - ₹25,000</option>
+                                <option value="25k-50k">₹25,000 - ₹50,000</option>
+                                <option value="50k-100k">₹50,000 - ₹1,00,000</option>
+                                <option value="above-100k">Above ₹1,00,000</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Project Details</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell us about your project requirements, timeline, and any specific needs..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary form-submit">
+                            <span>Send Message</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <div class="logo">
+                            <span class="logo-icon">
+                                <i class="fas fa-video"></i>
+                            </span>
+                            <span class="logo-text">
+                                EditKaro<span class="accent">.in</span>
+                            </span>
+                        </div>
+                    </div>
+                    <p>Premier video editing and social media marketing agency delivering exceptional results for brands worldwide.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Services</h4>
+                        <a href="#services">Video Editing</a>
+                        <a href="#services">Color Grading</a>
+                        <a href="#services">Social Media Content</a>
+                        <a href="#services">Motion Graphics</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <a href="#about">About Us</a>
+                        <a href="#portfolio">Portfolio</a>
+                        <a href="#contact">Contact</a>
+                        <a href="#">Careers</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <a href="#">Blog</a>
+                        <a href="#">Case Studies</a>
+                        <a href="#">Pricing</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 EditKaro.in. All rights reserved.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+</body>
+</html>
